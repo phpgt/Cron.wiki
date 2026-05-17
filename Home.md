@@ -13,6 +13,7 @@ That means we can keep scheduled work close to the project instead of scattering
 
 - Parsing standard five-field crontab expressions.
 - Ignoring comments and blank lines in `crontab` files.
+- Explaining crontab entries in plain English from the CLI or PHP.
 - Running due jobs once or continuing to watch for future jobs.
 - Calling static PHP methods directly from the crontab.
 - Resolving short script names from the local `cron/` directory.

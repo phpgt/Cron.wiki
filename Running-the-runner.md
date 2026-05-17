@@ -57,6 +57,23 @@ vendor/bin/cron --validate
 
 This is helpful in CI, deployment scripts, or just before committing a new schedule.
 
+## `--explain`
+
+To print each crontab line with a plain-English explanation instead of running anything:
+
+```bash
+vendor/bin/cron --explain
+```
+
+This reads the file, skips comments and blank lines, and prints the original schedule beside a short description of when it runs.
+
+It is a practical way to review:
+
+- nickname expressions such as `@daily`
+- second-based schedules such as `*/10s`
+- weekday and month names
+- nth weekday expressions such as `SUN#1`
+
 ## `--file`
 
 To use a file other than `./crontab`:
