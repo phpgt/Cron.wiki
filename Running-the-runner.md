@@ -14,10 +14,11 @@ With no flags, the runner:
 
 - reads `./crontab`
 - runs any jobs that are due right now
+- prints the current local time
 - prints the next due time
 - exits
 
-If there is no `crontab` file, it reports that and exits cleanly.
+If there is no `crontab` file, it reports that and exits without running jobs.
 
 ## `--watch`
 
@@ -57,23 +58,6 @@ vendor/bin/cron --validate
 
 This is helpful in CI, deployment scripts, or just before committing a new schedule.
 
-## `--explain`
-
-To print each crontab line with a plain-English explanation instead of running anything:
-
-```bash
-vendor/bin/cron --explain
-```
-
-This reads the file, skips comments and blank lines, and prints the original schedule beside a short description of when it runs.
-
-It is a practical way to review:
-
-- nickname expressions such as `@daily`
-- second-based schedules such as `*/10s`
-- weekday and month names
-- nth weekday expressions such as `SUN#1`
-
 ## `--file`
 
 To use a file other than `./crontab`:
@@ -88,10 +72,21 @@ The file is resolved relative to the current working directory.
 
 When jobs run, the CLI prints summaries such as:
 
+- the current local time
 - how many jobs just ran
 - a shortened display name for each job
 - the next scheduled run time
 - the next command due
+
+If local time is different from UTC, the current time and next run time include UTC in brackets:
+
+```text
+Current time: 16:49:52 (15:49:52 UTC)
+Just ran 0 jobs
+Next job at: 17:00:00 (16:00:00 UTC) [build-index]
+```
+
+The command due next is shown in square brackets after the time.
 
 In watch mode it also prints `Waiting...` after each cycle.
 

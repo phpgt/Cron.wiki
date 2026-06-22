@@ -41,16 +41,3 @@ It is a small, concrete demonstration of the nickname support described in [[Cro
 This example injects a custom `ExpressionFactory` that understands an extra `@start` token.
 
 Read this alongside [[Custom expression factories]] if you want to extend the scheduler for your own project.
-
-## `05-explain-crontabs.php`
-
-This example shows how to feed a few different crontab lines through `CronExplainer`.
-
-It demonstrates:
-
-- uppercase nickname expressions
-- second-based schedules
-- weekday lists
-- nth weekday expressions with a month restriction
-
-Read this alongside [[Crontab syntax]] or [[Running the runner]] if you want a quick way to check that a schedule says what you expect.

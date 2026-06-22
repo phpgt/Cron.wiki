@@ -24,7 +24,7 @@ This style is useful when we want:
 - a tidy task entry point in `cron/`
 - request-like named input instead of shell arguments
 - dependency injection for services
-- nested files inside the `cron/` directory
+- query-string input without shell quoting
 
 ## Referencing a `go()` script
 

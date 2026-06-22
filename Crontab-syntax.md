@@ -37,6 +37,7 @@ Lines beginning with `#` are also ignored:
 The field parser supports the usual cron building blocks:
 
 - `*` for "any value"
+- `?` for "any value"
 - `1,3,5` for a list
 - `9-17` for a range
 - `*/15` for a step
@@ -82,6 +83,8 @@ Supported weekday names:
 - `FRI`
 - `SAT`
 - `SUN`
+
+The numeric weekday values `0` and `7` both mean Sunday.
 
 ## Nicknames
 
@@ -138,32 +141,6 @@ vendor/bin/cron --validate
 ```
 
 If the file is valid, the command prints `Syntax OK` with the resolved file path.
-
-## Explaining a file
-
-To list each job with a plain-English explanation of when it runs:
-
-```bash
-vendor/bin/cron --explain
-```
-
-For example, this crontab:
-
-```text
-@DAILY App\Task\Backup::run
-*/10s * * * * hello
-0 9 * * MON,WED,FRI App\Task\Digest::send
-05 01 * MAY SUN#2 App\Task\Maintenance::window
-```
-
-produces explanations such as:
-
-- `At 12:00 AM`
-- `Every 10 seconds`
-- `At 09:00 AM, only on Monday, Wednesday and Friday`
-- `At 01:05 AM, on the second Sunday of the month in May`
-
-This is useful when reviewing a new schedule, checking unfamiliar syntax, or confirming that a line means what we think it means before running it.
 
 *****
 

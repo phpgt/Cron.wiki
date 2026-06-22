@@ -67,7 +67,7 @@ For example, this works:
 * * * * * hello
 ```
 
-But this does not use alias resolution:
+But this does not use ordinary script alias resolution:
 
 ```text
 * * * * * reports/daily
