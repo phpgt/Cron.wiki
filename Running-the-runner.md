@@ -48,6 +48,19 @@ It can also be combined with watch mode:
 vendor/bin/cron --now --watch
 ```
 
+`--now` can also receive one job name to run only that matching job:
+
+```bash
+vendor/bin/cron --now load-wikis
+```
+
+The name is the shortened command name shown in runner output. For example:
+
+- `load-wikis` matches `load-wikis`, `load-wikis.php`, or `cron/load-wikis.php`.
+- `Digest::send` matches `App\Task\Digest::send(...)`.
+
+If no job matches, the command exits with an error instead of running anything.
+
 ## `--validate`
 
 To check the file without running jobs:
@@ -111,6 +124,20 @@ use GT\Cron\RunnerFactory;
 
 $runner = (new RunnerFactory())->createForProject(__DIR__);
 $runner->run();
+```
+
+To ignore the schedule and run all jobs immediately:
+
+```php
+$runner->runAll();
+```
+
+To run only selected jobs immediately, pass a matcher that receives the original crontab command string:
+
+```php
+$runner->runMatching(
+	fn(string $command):bool => str_contains($command, "load-wikis")
+);
 ```
 
 If we need more control, we can set a callback that receives progress data after each cycle:
