@@ -159,3 +159,11 @@ $runner->setRunCallback(
 *****
 
 Move on to [[Static functions and shell commands]] to see how the command part of each crontab line is interpreted.
+
+## Projects without a crontab
+
+A project does not need a `crontab` file. If the selected file is missing, the CLI prints `Skipping cron as there is no crontab file.` and exits successfully with status `0`. This also applies to a custom `--file` path and to watch, validate and explain modes; no empty crontab is created.
+
+An existing crontab with invalid syntax still reports an error and exits with status `2`. The missing-file behaviour does not hide parsing errors.
+
+Direct calls to `RunnerFactory::createForProject()` still throw `CrontabNotFoundException` when the file is missing. The CLI handles that exception as a normal skip.
