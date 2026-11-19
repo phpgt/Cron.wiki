@@ -32,6 +32,8 @@ In watch mode, the runner sleeps until the next due job, runs it, prints an upda
 
 This is the usual choice during development if we want the scheduler to stay active in the background.
 
+For automatic startup and supervision on a Linux server, see [[Running on a server]]. The runner includes commands to generate and install a systemd service for each project.
+
 ## `--now`
 
 Use `--now` when we want to run every job immediately once before normal scheduling begins:

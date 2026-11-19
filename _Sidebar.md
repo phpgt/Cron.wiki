@@ -2,6 +2,7 @@
 + [[Quick start guide]]
 + [[Crontab syntax]]
 + [[Running the runner]]
++ [[Running on a server]]
 + [[Static functions and shell commands]]
 + [[Cron directory scripts]]
 + [[Go function scripts]]
